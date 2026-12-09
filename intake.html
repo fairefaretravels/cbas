@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11100e">
+  <title>Callback | Business Intake</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#11100e; --panel:#1b1915; --panel2:#211e18; --gold:#c5a36a;
+      --gold2:#e5d0a7; --cream:#f4eee2; --muted:#b9b0a1; --line:rgba(197,163,106,.28);
+      --field:#13120f; --danger:#e9a49b;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at 85% 0%,#332719 0,transparent 35%),var(--bg);color:var(--cream);font-family:"DM Sans",Arial,sans-serif;line-height:1.55}
+    .wrap{width:min(900px,calc(100% - 32px));margin:34px auto 60px}
+    header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:17px;border-bottom:1px solid var(--line)}
+    .brand{font-size:.68rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2)}
+    .eyebrow{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+    h1{font:500 clamp(2.8rem,7vw,4.8rem)/.94 "Cormorant Garamond",Georgia,serif;margin:34px 0 12px;max-width:760px}
+    h1 em{font-weight:400;color:var(--gold2)}
+    .lead{max-width:660px;color:var(--muted);font-size:.95rem;margin:0 0 23px}
+    .demo{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 19px;margin:22px 0 25px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(110deg,rgba(197,163,106,.13),rgba(197,163,106,.035))}
+    .demo strong{display:block;font:600 1.35rem "Cormorant Garamond",Georgia,serif;color:var(--gold2)}
+    .demo span{font-size:.8rem;color:var(--muted)}
+    .demo a,.submit{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:linear-gradient(135deg,#e4c993,#b58a4c);color:#17130d;border:0;border-radius:4px;padding:12px 17px;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+    form{background:linear-gradient(145deg,rgba(255,255,255,.025),transparent 45%),var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,4vw,34px);box-shadow:0 22px 70px rgba(0,0,0,.28)}
+    .formhead{margin-bottom:23px}
+    h2{font:500 2rem/1 "Cormorant Garamond",Georgia,serif;margin:0 0 7px;color:var(--gold2)}
+    .formhead p{margin:0;color:var(--muted);font-size:.82rem}
+    fieldset{border:0;border-top:1px solid var(--line);padding:22px 0 4px;margin:0}
+    legend{padding:0 12px 0 0;font:600 1.35rem "Cormorant Garamond",Georgia,serif;color:var(--gold2)}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .full{grid-column:1/-1}
+    label{display:block;font-size:.75rem;font-weight:600;color:#e6ddce;margin-bottom:7px}
+    input,select,textarea{width:100%;background:var(--field);color:var(--cream);border:1px solid #4b4030;border-radius:5px;padding:12px 13px;font:400 .88rem "DM Sans",sans-serif;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(197,163,106,.13)}
+    input::placeholder,textarea::placeholder{color:#82796c}
+    textarea{min-height:92px;resize:vertical}
+    .hint{font-size:.7rem;color:var(--muted);margin:6px 0 0}
+    .checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+    .check{display:flex;align-items:flex-start;gap:9px;font-size:.8rem;color:#ded5c7}
+    .check input{width:auto;margin:3px 0 0;accent-color:var(--gold)}
+    .consent{font-size:.75rem;color:var(--muted);margin:18px 0;line-height:1.55}
+    .actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:22px}
+    .submit{cursor:pointer;font-family:"DM Sans",sans-serif}
+    .submit:hover,.demo a:hover{filter:brightness(1.08)}
+    .fine{font-size:.72rem;color:var(--muted);max-width:390px}
+    .status{display:none;margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:6px;color:var(--gold2);font-size:.82rem}
+    footer{padding:18px 2px;color:#82796c;font-size:.68rem;text-align:center}
+    @media(max-width:620px){.grid,.checks{grid-template-columns:1fr}.demo{align-items:flex-start;flex-direction:column}.demo a{width:100%}.wrap{margin-top:22px}header{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand">Callback · Business Solutions</div>
+      <div class="eyebrow">Business setup inquiry</div>
+    </header>
+
+    <h1>Every missed call<br>deserves a <em>second chance.</em></h1>
+    <p class="lead">Tell us a little about your business. We'll review your call flow, service area and follow-up needs, then outline what setup would look like for you.</p>
+
+    <section class="demo" aria-label="Try the product demo">
+      <div>
+        <strong>See Callback in action.</strong>
+        <span>Try the interactive demo before you request setup.</span>
+      </div>
+      <a href="https://fairefaretravels.github.io/cbas/" target="_blank" rel="noopener noreferrer">View Live Demo ↗</a>
+    </section>
+
+    <form id="intakeForm">
+      <div class="formhead">
+        <h2>Business Intake</h2>
+        <p>Complete the form and we'll use these details to prepare your setup review.</p>
+      </div>
+
+      <fieldset>
+        <legend>01 / Your business</legend>
+        <div class="grid">
+          <div><label for="business">Business name *</label><input id="business" name="Business name" required placeholder="Your business name"></div>
+          <div><label for="contact">Your name *</label><input id="contact" name="Contact name" required placeholder="First and last name"></div>
+          <div><label for="email">Email address *</label><input id="email" name="Email" type="email" required placeholder="you@business.com"></div>
+          <div><label for="mobile">Best contact number *</label><input id="mobile" name="Contact phone" type="tel" required placeholder="(555) 555-5555"></div>
+          <div><label for="industry">Business type *</label>
+            <select id="industry" name="Business type" required>
+              <option value="">Choose your industry</option><option>Home services / Contractor</option><option>Roofing</option><option>HVAC</option><option>Plumbing</option><option>Electrical</option><option>Barbershop / Salon</option><option>Automotive</option><option>Cleaning</option><option>Health / Wellness</option><option>Other</option>
+            </select>
+          </div>
+          <div><label for="website">Website or social page</label><input id="website" name="Website or social page" type="url" placeholder="https://"></div>
+          <div class="full"><label for="area">Cities or ZIP codes you serve *</label><input id="area" name="Service area" required placeholder="Example: Lithonia, Decatur, Stone Mountain"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>02 / Your calls</legend>
+        <div class="grid">
+          <div><label for="businessPhone">Business phone number *</label><input id="businessPhone" name="Business phone" type="tel" required placeholder="Number customers call"></div>
+          <div><label for="volume">Approximate calls per week</label>
+            <select id="volume" name="Calls per week"><option value="">Select an estimate</option><option>1–10</option><option>11–25</option><option>26–50</option><option>51–100</option><option>More than 100</option><option>Not sure</option></select>
+          </div>
+          <div><label for="hours">Business hours</label><input id="hours" name="Business hours" placeholder="Example: Mon–Fri, 8am–6pm"></div>
+          <div><label for="missed">When should follow-up happen?</label>
+            <select id="missed" name="Follow-up timing"><option value="">Select preference</option><option>Only when a call is missed</option><option>After hours and missed calls</option><option>When we're busy / unable to answer</option><option>I'd like to discuss this</option></select>
+          </div>
+          <div class="full"><label>What should the automated assistant collect?</label>
+            <div class="checks">
+              <label class="check"><input type="checkbox" name="Lead details" value="Customer name"> Customer name</label>
+              <label class="check"><input type="checkbox" name="Lead details" value="What service is needed"> What service is needed</label>
+              <label class="check"><input type="checkbox" name="Lead details" value="Job location"> Job location</label>
+              <label class="check"><input type="checkbox" name="Lead details" value="Urgency"> How urgent it is</label>
+              <label class="check"><input type="checkbox" name="Lead details" value="Preferred callback time"> Preferred callback time</label>
+              <label class="check"><input type="checkbox" name="Lead details" value="Other details"> Other details</label>
+            </div>
+          </div>
+          <div class="full"><label for="notes">Anything else we should know?</label><textarea id="notes" name="Additional notes" placeholder="Tell us about your current phone setup, busiest times, or what happens when you can't answer."></textarea></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>03 / Next steps</legend>
+        <div class="grid">
+          <div><label for="start">When would you like to start?</label>
+            <select id="start" name="Desired start"><option value="">Choose a timeframe</option><option>As soon as possible</option><option>Within 2 weeks</option><option>Within 30 days</option><option>Just researching</option></select>
+          </div>
+          <div><label for="contactMethod">Preferred way to reach you</label>
+            <select id="contactMethod" name="Preferred contact method"><option>Email</option><option>Phone call</option><option>Text message</option></select>
+          </div>
+        </div>
+      </fieldset>
+
+      <p class="consent">Submitting this form requests information about Callback setup. It does not enroll you in automated marketing texts or authorize text messages to your customers. Any customer messaging must be configured with the required consent, registration and opt-out process before launch.</p>
+      <div class="actions">
+        <button class="submit" type="submit">Send Business Inquiry</button>
+        <span class="fine">Your information will be placed into an email draft for review. Nothing is sent automatically.</span>
+      </div>
+      <div class="status" id="status" role="status"></div>
+    </form>
+
+    <footer>CALLBACK · A smarter way to follow up when you can't answer.</footer>
+  </main>
+
+  <script>
+    const form = document.getElementById('intakeForm');
+    const statusBox = document.getElementById('status');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const data = new FormData(form);
+      const lines = [];
+      for (const [key, value] of data.entries()) {
+        if (key === 'Lead details') {
+          const existing = lines.findIndex(line => line.startsWith('Lead details:'));
+          if (existing >= 0) lines[existing] += ', ' + value;
+          else lines.push('Lead details: ' + value);
+        } else {
+          lines.push(key + ': ' + value);
+        }
+      }
+
+      const subject = encodeURIComponent('Callback business inquiry - ' + (data.get('Business name') || 'New lead'));
+      const body = encodeURIComponent(lines.join('\n'));
+      statusBox.style.display = 'block';
+      statusBox.textContent = 'Your email app should open with the completed inquiry. Review the details and press Send to submit it.';
+      window.location.href = 'mailto:houseofmedia.marketing@gmail.com?subject=' + subject + '&body=' + body;
+    });
+  </script>
+</body>
+</html>
