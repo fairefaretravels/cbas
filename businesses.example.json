@@ -1,0 +1,11 @@
+{
+  "+14705550100": {
+    "name": "Demo HVAC Co",
+    "ownerPhone": "+14045550123",
+    "ringSeconds": 20,
+    "services": "AC repair, furnace repair, installs, maintenance",
+    "serviceArea": "Lithonia, Stonecrest, Conyers, Decatur",
+    "hours": "Mon-Sat 7am-7pm",
+    "notes": "Never quote prices. Free estimates on installs."
+  }
+}

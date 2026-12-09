@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Callback: never lose a job to a missed call</title>
+<meta name="claude:search" content="Landing page with an interactive demo for a missed-call text-back service. Visitors pick a trade (roofing, HVAC or barbershop), watch a missed call turn into an automatic text conversation, and see the lead summary the business owner receives. Similar to missed call text back or AI receptionist tools for contractors and appointment businesses.">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#17202a;--mute:#5b6672;--line:#e3dfd6;--acc:#0f766e;--accInk:#fff;--bubble:#ebe8e0;--warn:#b42318;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1417;--card:#171e23;--ink:#eef2f4;--mute:#9aa7b2;--line:#27323a;--acc:#2dd4bf;--accInk:#062b27;--bubble:#222c33;--warn:#f97066}}
+:root[data-theme="dark"]{--bg:#0f1417;--card:#171e23;--ink:#eef2f4;--mute:#9aa7b2;--line:#27323a;--acc:#2dd4bf;--accInk:#062b27;--bubble:#222c33;--warn:#f97066}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.brand{padding:22px 0;font-weight:700;letter-spacing:.2px}
+.brand span{color:var(--acc)}
+.hero{padding:28px 0 36px}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;margin:0 0 14px;max-width:16ch}
+.lead{color:var(--mute);font-size:1.1rem;max-width:52ch;margin:0 0 22px}
+.btn{display:inline-block;background:var(--acc);color:var(--accInk);padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600;border:0;font-size:1rem;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);margin-left:8px}
+h2{font-size:1.6rem;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.demo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;align-items:start}
+.phone{width:100%;max-width:350px;margin:0 auto;border:1px solid var(--line);border-radius:28px;background:var(--card);overflow:hidden}
+.screen{height:460px;display:flex;flex-direction:column}
+.bar{padding:12px 16px;border-bottom:1px solid var(--line);font-weight:600;font-size:.95rem}
+.bar small{display:block;font-weight:400;color:var(--mute)}
+.call{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px}
+.ring{width:72px;height:72px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-size:30px;animation:pulse 1.2s infinite}
+.ring.off{animation:none;background:var(--warn)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(45,212,191,.5)}100%{box-shadow:0 0 0 22px rgba(45,212,191,0)}}
+@media (prefers-reduced-motion:reduce){.ring{animation:none}}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.b{max-width:84%;padding:9px 12px;border-radius:16px;font-size:.92rem;overflow-wrap:anywhere}
+.b.ai{background:var(--bubble);align-self:flex-start}
+.b.me{background:var(--acc);color:var(--accInk);align-self:flex-end}
+.note{align-self:center;color:var(--mute);font-size:.78rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 0}
+.chip{border:1px solid var(--acc);color:var(--ink);background:transparent;border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.inp{display:flex;gap:6px;padding:10px 12px}
+.inp input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.9rem}
+.inp button{border:0;background:var(--acc);color:var(--accInk);border-radius:999px;padding:0 14px;font-weight:600;cursor:pointer}
+.side h3{margin:0 0 8px;font-size:1.05rem}
+.owner{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px;display:none;white-space:pre-line;font-size:.95rem}
+.owner.show{display:block}
+.owner b{color:var(--acc)}
+.hint{color:var(--mute);font-size:.92rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:8px 0 40px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.step .n{color:var(--acc);font-weight:700}
+.step h3{margin:4px 0 6px;font-size:1.05rem}
+.step p{margin:0;color:var(--mute);font-size:.95rem}
+section{padding:36px 0}
+.cta{text-align:center;padding:48px 0 64px}
+footer{color:var(--mute);font-size:.85rem;padding:0 0 32px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Call<span>back</span></div>
+
+  <section class="hero">
+    <h1>Never lose a job to a missed call.</h1>
+    <p class="lead">When you’re on a roof, under a sink, or behind the chair, the customer who couldn’t reach you calls the next shop. Callback texts them back in seconds, gets the details, and hands you a ready-to-call lead.</p>
+    <a class="btn" href="#demo">Try the demo</a><a class="btn ghost" href="#get">Get it for my business</a>
+  </section>
+
+  <section id="demo">
+    <h2>See it work</h2>
+    <p class="sub">Pick a business, then play the customer. Tap a reply or type your own.</p>
+    <div class="tabs" role="group" aria-label="Choose a business type">
+      <button class="tab" data-t="roofing" aria-pressed="true">Roofer</button>
+      <button class="tab" data-t="hvac" aria-pressed="false">HVAC</button>
+      <button class="tab" data-t="barber" aria-pressed="false">Barbershop</button>
+    </div>
+    <div class="demo">
+      <div class="phone"><div class="screen" id="screen"></div></div>
+      <div class="side">
+        <h3>What the owner sees</h3>
+        <p class="hint" id="hint">Complete the conversation and the lead summary lands here, the moment the customer is done.</p>
+        <div class="owner" id="owner" aria-live="polite"></div>
+        <p style="margin-top:16px"><button class="btn ghost" id="replay" style="margin:0">Replay demo</button></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>You miss the call</h3><p>Your business line rings your cell first. If you don’t pick up, Callback takes over.</p></div>
+      <div class="step"><div class="n">2</div><h3>They get a text in seconds</h3><p>A friendly assistant asks what they need, where, how urgent, and when to call back.</p></div>
+      <div class="step"><div class="n">3</div><h3>You get the lead</h3><p>One text with name, need, location, urgency, and best time. Call back when you’re out from under the sink.</p></div>
+    </div>
+  </section>
+
+  <section class="cta" id="get">
+    <h2>Want this on your business line?</h2>
+    <p class="sub">Tell us your trade and we’ll walk you through setup.</p>
+    <a class="btn" id="cta" href="mailto:?subject=Callback%20setup">Get in touch</a>
+  </section>
+  <footer>Demo uses scripted replies. The live system uses AI to hold the conversation. Customers can reply STOP at any time.</footer>
+</div>
+
+<script>
+const T={
+  roofing:{biz:'Demo Roofing Co',needs:['Roof leak','Storm damage','Full replacement']},
+  hvac:{biz:'Demo HVAC Co',needs:['AC not blowing cold','Furnace won’t start','Maintenance tune-up']},
+  barber:{biz:'Demo Barbershop',needs:['Haircut this week','Beard trim','Kid’s cut']}
+};
+let trade='roofing',step=0,ans={},run=0,live=false;
+const $=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const screen=$('#screen'),owner=$('#owner'),hint=$('#hint');
+const flow=()=>[
+  {ask:`Hi, this is ${T[trade].biz}. Sorry we missed your call! What can we help you with? Reply STOP to opt out.`,chips:T[trade].needs,key:'need'},
+  {ask:'Got it. What’s your ZIP code?',chips:['30058','30038','30094'],key:'zip'},
+  {ask:'Is this urgent, or can it wait a day or two?',chips:['Urgent, ASAP','A day or two','Flexible'],key:'urg'},
+  {ask:'Last one: your name and a good time for a callback?',chips:['Jordan, after 5pm','Sam, anytime today'],key:'who'}
+];
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
+function say(text,cls){const m=$('#msgs');m.appendChild(el('div','b '+cls,text));m.scrollTop=m.scrollHeight}
+function typing(){const t=el('div','b ai','…');t.id='typ';$('#msgs').appendChild(t);$('#msgs').scrollTop=1e5}
+function setChips(list){
+  const c=$('#chips');c.replaceChildren();live=!!list;
+  (list||[]).forEach(t=>{const b=el('button','chip',t);b.onclick=()=>reply(t);c.appendChild(b)});
+}
+async function start(){
+  const id=++run;step=0;ans={};live=false;owner.classList.remove('show');owner.textContent='';hint.style.display='';
+  screen.replaceChildren();
+  const bar=el('div','bar','Calling '+T[trade].biz);bar.appendChild(el('small','','You’re the customer'));
+  const call=el('div','call');const ring=el('div','ring','📞');call.append(ring,el('div','', 'Ringing…'));
+  screen.append(bar,call);
+  await sleep(2400);if(id!==run)return;
+  ring.classList.add('off');call.lastChild.textContent='No answer. The owner is busy on a job.';
+  await sleep(1500);if(id!==run)return;
+  screen.replaceChildren();
+  const b2=el('div','bar',T[trade].biz);b2.appendChild(el('small','','Text message'));
+  const msgs=el('div','msgs');msgs.id='msgs';
+  const chips=el('div','chips');chips.id='chips';
+  const inp=el('form','inp');inp.innerHTML='<input id="txt" placeholder="Type a reply…" aria-label="Type a reply" autocomplete="off"><button>Send</button>';
+  inp.onsubmit=e=>{e.preventDefault();const v=$('#txt').value.trim();if(v&&live){$('#txt').value='';reply(v)}};
+  screen.append(b2,msgs,chips,inp);
+  msgs.appendChild(el('div','note','Text sent 4 seconds after the missed call'));
+  await ask(id);
+}
+async function ask(id){
+  typing();await sleep(800);if(id!==run)return;
+  $('#typ')?.remove();
+  const q=flow()[step];say(q.ask,'ai');setChips(q.chips);
+}
+async function reply(text){
+  if(!live)return;const id=run;live=false;setChips(null);
+  say(text,'me');ans[flow()[step].key]=text;step++;
+  if(step<flow().length){await ask(id);return}
+  typing();await sleep(900);if(id!==run)return;$('#typ')?.remove();
+  const parts=ans.who.split(',');const name=parts[0].trim(),when=(parts[1]||'soon').trim();
+  say(`Thanks ${name}! Someone from ${T[trade].biz} will call you back ${when}.`,'ai');
+  await sleep(700);if(id!==run)return;
+  hint.style.display='none';
+  owner.replaceChildren();
+  owner.append(el('b','','CALLBACK LEAD ('+(/urgent/i.test(ans.urg)?'urgent':'normal')+')'),
+    document.createTextNode(`\n${name}  (404) 555-0142\nNeed: ${ans.need}\nWhere: ${ans.zip}\nBest time: ${when}`));
+  owner.classList.add('show');
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  trade=b.dataset.t;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',x===b));start();
+});
+$('#replay').onclick=start;
+start();
+</script>
+</body>
+</html>
